@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.routers import cards, device, faces, users
+from app.routers import cards, device, events, faces, users
 from drivers.base import AlreadyExistsError, DriverError, NotFoundError
 
 app = FastAPI(title="G-SDK / BioStar 테스트 콘솔")
@@ -31,3 +31,4 @@ app.include_router(device.router)
 app.include_router(users.router)
 app.include_router(cards.router)
 app.include_router(faces.router)
+app.include_router(events.router)
