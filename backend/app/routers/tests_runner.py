@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 from typing import List, Optional
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 router = APIRouter(prefix="/api/tests", tags=["tests"])
@@ -37,6 +37,14 @@ class RunRequest(BaseModel):
 
 @router.post("/run")
 def run_tests(req: RunRequest):
+    # node_ids 옵션 주입 차단: tests/unit/ 접두사가 없는 항목 거부
+    for nid in req.node_ids:
+        if not nid.startswith("tests/unit/"):
+            raise HTTPException(
+                status_code=400,
+                detail=f"tests/unit 내 테스트만 실행 가능: {nid!r}",
+            )
+
     with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as f:
         report_path = Path(f.name)
 
@@ -54,6 +62,7 @@ def run_tests(req: RunRequest):
         report = json.loads(report_path.read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
         return {
+            "returncode": proc.returncode,
             "summary": {},
             "results": [],
             "stdout": proc.stdout[-4000:],
@@ -73,6 +82,7 @@ def run_tests(req: RunRequest):
         for t in report.get("tests", [])
     ]
     return {
+        "returncode": proc.returncode,
         "summary": report.get("summary", {}),
         "results": results,
         "stdout": proc.stdout[-4000:],

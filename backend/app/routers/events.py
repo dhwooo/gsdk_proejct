@@ -1,3 +1,5 @@
+import asyncio
+
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
@@ -13,8 +15,17 @@ async def stream():
     bus = get_event_bus()
 
     async def generate():
-        async for event in bus.subscribe():
-            yield f"data: {event.model_dump_json()}\n\n"
+        queue = bus.attach()
+        try:
+            while True:
+                try:
+                    event = await asyncio.wait_for(queue.get(), timeout=15)
+                    yield f"data: {event.model_dump_json()}\n\n"
+                except asyncio.TimeoutError:
+                    # keepalive — 끊긴 연결이면 여기서 예외로 정리됨
+                    yield ": keepalive\n\n"
+        finally:
+            bus.detach(queue)
 
     return StreamingResponse(generate(), media_type="text/event-stream")
 

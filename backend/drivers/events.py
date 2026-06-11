@@ -20,14 +20,26 @@ class EventBus:
         for queue in list(self._queues):
             queue.put_nowait(event)
 
-    async def subscribe(self) -> AsyncIterator[AuthEvent]:
+    def attach(self) -> "asyncio.Queue[AuthEvent]":
+        """새 구독 큐를 생성하고 브로드캐스트 목록에 등록한다."""
         queue: asyncio.Queue[AuthEvent] = asyncio.Queue()
         self._queues.append(queue)
+        return queue
+
+    def detach(self, queue: "asyncio.Queue[AuthEvent]") -> None:
+        """구독 큐를 브로드캐스트 목록에서 제거한다."""
+        try:
+            self._queues.remove(queue)
+        except ValueError:
+            pass  # 이미 제거된 경우 무시
+
+    async def subscribe(self) -> AsyncIterator[AuthEvent]:
+        queue = self.attach()
         try:
             while True:
                 yield await queue.get()
         finally:
-            self._queues.remove(queue)
+            self.detach(queue)
 
     def reset(self) -> None:
         self._seq = 0
