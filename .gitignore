@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.json-report*
+node_modules/
+.next/
+.env*
+.DS_Store
