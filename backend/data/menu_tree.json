@@ -1,0 +1,60 @@
+{
+  "menu": [
+    {"id": "connect", "label": "연결 (Connect)", "children": [
+      {"id": "device-info", "label": "장치 정보", "panel": "device"}
+    ]},
+    {"id": "network", "label": "네트워크 (Network)", "children": [
+      {"id": "network-config", "label": "네트워크 설정", "panel": "todo"}
+    ]},
+    {"id": "user", "label": "사용자 (User)", "children": [
+      {"id": "users", "label": "사용자 관리", "panel": "users"}
+    ]},
+    {"id": "card", "label": "카드 (Card)", "children": [
+      {"id": "card-auth", "label": "카드 등록/인증", "panel": "card"},
+      {"id": "card-config", "label": "카드 설정", "panel": "todo"}
+    ]},
+    {"id": "face", "label": "얼굴 (Face)", "children": [
+      {"id": "face-auth", "label": "얼굴 등록/인증", "panel": "face"},
+      {"id": "face-config", "label": "얼굴 설정", "panel": "todo"}
+    ]},
+    {"id": "finger", "label": "지문 (Finger)", "children": [
+      {"id": "finger-auth", "label": "지문 등록/인증", "panel": "todo"}
+    ]},
+    {"id": "auth", "label": "인증 설정 (Auth)", "children": [
+      {"id": "auth-config", "label": "인증 모드 설정", "panel": "todo"}
+    ]},
+    {"id": "event", "label": "이벤트·로그 (Event)", "children": [
+      {"id": "event-log", "label": "실시간 이벤트 로그", "panel": "events"}
+    ]},
+    {"id": "access", "label": "출입통제 (Access)", "children": [
+      {"id": "access-group", "label": "출입 그룹", "panel": "todo"},
+      {"id": "door", "label": "도어 (Door)", "panel": "todo"},
+      {"id": "zone", "label": "존 (Zone)", "panel": "todo"}
+    ]},
+    {"id": "schedule", "label": "스케줄·휴일 (Schedule)", "children": [
+      {"id": "schedule-config", "label": "스케줄", "panel": "todo"},
+      {"id": "holiday-config", "label": "휴일", "panel": "todo"}
+    ]},
+    {"id": "tna", "label": "근태 (TNA)", "children": [
+      {"id": "tna-config", "label": "근태 설정", "panel": "todo"}
+    ]},
+    {"id": "display", "label": "디스플레이 (Display)", "children": [
+      {"id": "display-config", "label": "디스플레이 설정", "panel": "todo"}
+    ]},
+    {"id": "time", "label": "시간 (Time)", "children": [
+      {"id": "time-config", "label": "시간 설정", "panel": "todo"}
+    ]},
+    {"id": "wiegand", "label": "Wiegand", "children": [
+      {"id": "wiegand-config", "label": "Wiegand 설정", "panel": "todo"}
+    ]},
+    {"id": "trigger", "label": "트리거·액션 (Trigger)", "children": [
+      {"id": "trigger-config", "label": "트리거·액션 설정", "panel": "todo"}
+    ]},
+    {"id": "system", "label": "시스템 (System)", "children": [
+      {"id": "system-reset", "label": "시스템·리셋", "panel": "todo"}
+    ]},
+    {"id": "biostar", "label": "BioStar 연동", "children": [
+      {"id": "biostar-users", "label": "BioStar 사용자 조회", "panel": "todo"}
+    ]}
+  ]
+}
